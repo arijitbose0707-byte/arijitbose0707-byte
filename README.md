@@ -19,5 +19,5 @@ I'm an engineering student interested in artificial intelligence and machine lea
 
 ### 🤝🏻 Connect with Me
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Arijit%20Bose-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/www.linkedin.com/in/aarijittt-bose/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Arijit%20Bose-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/aarijittt-bose/)
 [![Email](https://img.shields.io/badge/Email-Contact%20me-blue?style=flat&logo=gmail)](mailto:arijitbose0707@gmail.com)
