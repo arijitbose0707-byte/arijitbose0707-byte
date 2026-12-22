@@ -16,14 +16,22 @@ I'm an engineering student interested in artificial intelligence and machine lea
 
 ### GitHub Stats 📊
 
-<table>
-  <tr>
-    <td valign="top">
-      <a href="https://github.com/arijitbose0707-byte"><img src="https://github-readme-stats.vercel.app/api?username=arijitbose0707-byte&show_icons=true" alt="Arijit's GitHub Stats"></a><br>
-      <a href="https://github.com/arijitbose0707-byte"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arijitbose0707-byte&layout=compact" alt="Top Languages"></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=arijitbose0707-byte&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true" alt="Arijit's GitHub Stats" height="180">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arijitbose0707-byte&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" height="180">
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=arijitbose0707-byte&theme=tokyonight&hide_border=true" alt="GitHub Streak Stats">
+</p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=arijitbose0707-byte&theme=tokyo-night&hide_border=true&area=true" alt="GitHub Activity Graph">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/arijitbose0707-byte/arijitbose0707-byte/output/github-contribution-grid-snake.svg" alt="Animated contribution snake">
+</p>
 
 ### 🤝🏻 Connect with Me
 
