@@ -1,16 +1,23 @@
-## Hi there 👋
+### Hi there 👋 I'm Arijit Bose
+> B.Tech CSE (AI & ML) student at [KIIT](https://kiit.ac.in), Bhubaneswar
 
-<!--
-**arijitbose0707-byte/arijitbose0707-byte** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<img src="https://komarev.com/ghpvc/?username=arijitbose0707-byte" alt="Profile views" />
 
-Here are some ideas to get you started:
+I'm an engineering student interested in artificial intelligence and machine learning. I work with Java, Python and SQL, and I'm building my skills by learning and creating projects. I'm open to collaborating and learning from others.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### Programming Languages 🌐
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge)
+
+### GitHub Stats 📊
+
+[![Arijit's GitHub Stats](https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true)](https://github.com/arijitbose0707-byte)
+
+[![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact)](https://github.com/arijitbose0707-byte)
+
+### 🤝🏻 Connect with Me
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Arijit%20Bose-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/www.linkedin.com/in/aarijittt-bose/)
+[![Email](https://img.shields.io/badge/Email-Contact%20me-blue?style=flat&logo=gmail)](mailto:arijitbose0707@gmail.com)
