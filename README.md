@@ -28,3 +28,9 @@ I'm an engineering student interested in artificial intelligence and machine lea
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Arijit%20Bose-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/aarijittt-bose/)
 [![Email](https://img.shields.io/badge/Email-Contact%20me-blue?style=flat&logo=gmail)](mailto:arijitbose0707@gmail.com)
 [![Instagram](https://img.shields.io/badge/Instagram-Follow%20me-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/aarijittt/)
+
+### 🦖 Rock Hop
+
+<p align="center">
+  <img src="./rock-hop.svg" alt="Animated purple dino hopping over rocks" width="900">
+</p>
