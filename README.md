@@ -1,3 +1,7 @@
+README
+ · MD
+<img align="right" src="sticker.gif" alt="Profile sticker" width="230">
+
 ### Hi there 👋 I'm Arijit Bose
 > B.Tech CSE (AI & ML) student at [KIIT](https://kiit.ac.in), Bhubaneswar
 
