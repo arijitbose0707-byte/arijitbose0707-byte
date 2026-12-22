@@ -13,9 +13,9 @@ I'm an engineering student interested in artificial intelligence and machine lea
 
 ### GitHub Stats 📊
 
-[![Arijit's GitHub Stats](https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true)](https://github.com/arijitbose0707-byte)
+[![Arijit's GitHub Stats](https://github-readme-stats.vercel.app/api?username=arijitbose0707-byte&show_icons=true)](https://github.com/arijitbose0707-byte)
 
-[![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact)](https://github.com/arijitbose0707-byte)
+[![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=arijitbose0707-byte&layout=compact)](https://github.com/arijitbose0707-byte)
 
 ### 🤝🏻 Connect with Me
 
