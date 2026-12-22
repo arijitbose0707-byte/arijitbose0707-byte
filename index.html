@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦖</text></svg>">
+  <title>Tokyo Night Dino Run</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #101522;
+      color: #e7eaf3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 0%, #27213c 0, transparent 62%),
+        #101522;
+    }
+
+    main { width: min(960px, 100%); }
+
+    h1 {
+      margin: 0 0 8px;
+      color: #f0c6a4;
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: #b7bfd1;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .game-frame {
+      overflow: hidden;
+      border: 1px solid #44445f;
+      border-radius: 12px;
+      background: #17192a;
+      box-shadow: 0 18px 60px #06081199;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      touch-action: manipulation;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 12px 16px;
+      color: #c3cada;
+      font-size: 0.78rem;
+    }
+
+    kbd {
+      border: 1px solid #5b5c77;
+      border-radius: 4px;
+      padding: 2px 6px;
+      color: #ffe0be;
+      background: #25283a;
+      font: inherit;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🦖 Tokyo Night Dino Run</h1>
+    <p class="subtitle">A little midnight run beneath the lanterns. Jump over delivery boxes and vending machines, duck under lantern strings, and keep going for a new high score.</p>
+    <div class="game-frame">
+      <canvas id="game" width="960" height="300" aria-label="Dinosaur running game. Press Space or the up arrow to jump, and down arrow to duck."></canvas>
+      <div class="controls" aria-hidden="true">
+        <span><kbd>Space</kbd> / <kbd>↑</kbd> jump</span>
+        <span><kbd>↓</kbd> duck</span>
+        <span>Tap to jump</span>
+        <span id="score">SCORE 00000 · BEST 00000</span>
+      </div>
+    </div>
+    <p id="announcement" class="sr-only" aria-live="polite">Press Space or tap to start.</p>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+
+      const canvas = document.querySelector("#game");
+      const ctx = canvas.getContext("2d");
+      const scoreLabel = document.querySelector("#score");
+      const announcement = document.querySelector("#announcement");
+      const width = canvas.width;
+      const height = canvas.height;
+      const groundY = 246;
+      const bestKey = "tokyo-dino-best";
+      const skyline = [
+        { x: 0, w: 72, h: 66 }, { x: 80, w: 60, h: 90 }, { x: 150, w: 84, h: 54 },
+        { x: 245, w: 63, h: 105 }, { x: 317, w: 85, h: 72 }, { x: 412, w: 70, h: 120 },
+        { x: 491, w: 92, h: 62 }, { x: 594, w: 60, h: 94 }, { x: 664, w: 88, h: 68 },
+        { x: 760, w: 73, h: 112 }, { x: 843, w: 117, h: 76 }
+      ];
+
+      let state = "ready";
+      let score = 0;
+      let best = Number(localStorage.getItem(bestKey)) || 0;
+      let speed = 5;
+      let frame = 0;
+      let spawnIn = 70;
+      let lastTime = 0;
+      let worldOffset = 0;
+      let obstacles = [];
+      let clouds = [{ x: 168, y: 58 }, { x: 700, y: 90 }];
+      const runner = { x: 92, y: groundY, vy: 0, ducking: false, step: 0 };
+
+      function block(x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      function drawBackground() {
+        const sky = ctx.createLinearGradient(0, 0, 0, height);
+        sky.addColorStop(0, "#17182e");
+        sky.addColorStop(0.68, "#30243b");
+        sky.addColorStop(1, "#493044");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.fillStyle = "#f4d8ad";
+        ctx.beginPath();
+        ctx.arc(790, 62, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#242038";
+        ctx.beginPath();
+        ctx.arc(800, 54, 21, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (const star of [[83, 47], [294, 35], [486, 66], [628, 29], [901, 88], [745, 119], [40, 120]]) {
+          block(star[0], star[1], 2, 2, "#e9cba9");
+        }
+
+        clouds.forEach((cloud) => {
+          block(cloud.x, cloud.y, 52, 4, "#534257");
+          block(cloud.x + 12, cloud.y - 5, 28, 5, "#534257");
+        });
+
+        skyline.forEach((building, index) => {
+          const x = building.x - (worldOffset * 0.16 % width);
+          const drawBuilding = (offsetX) => {
+            const top = groundY - building.h;
+            block(offsetX, top, building.w, building.h, index % 2 ? "#26263a" : "#222538");
+            if (index === 3 || index === 9) {
+              block(offsetX + building.w / 2 - 3, top - 12, 6, 12, "#343047");
+              block(offsetX + building.w / 2 - 1, top - 23, 2, 11, "#d28a75");
+            }
+            for (let wx = offsetX + 9; wx < offsetX + building.w - 6; wx += 16) {
+              for (let wy = top + 12; wy < groundY - 8; wy += 17) {
+                block(wx, wy, 4, 6, (Math.floor(wx + wy) % 3) ? "#c89176" : "#6e677e");
+              }
+            }
+          };
+          drawBuilding(x);
+          if (x + building.w < width) drawBuilding(x + width);
+        });
+
+        block(0, groundY, width, height - groundY, "#191b2b");
+        block(0, groundY, width, 3, "#e2a982");
+        for (let i = 0; i < 13; i++) {
+          const x = (i * 92 - worldOffset * 1.15) % (width + 92);
+          block(x, groundY + 25, 30, 2, "#4c4054");
+        }
+
+        drawLanterns();
+      }
+
+      function drawLanterns() {
+        const sway = Math.sin(frame / 24) * 2;
+        ctx.strokeStyle = "#6b4c59";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(20, 34);
+        ctx.quadraticCurveTo(480, 78, 940, 34);
+        ctx.stroke();
+        for (let i = 0; i < 7; i++) {
+          const x = 56 + i * 139;
+          const y = 44 + Math.sin((x + frame) / 180) * 12 + sway;
+          block(x + 7, y - 10, 2, 10, "#9d6c68");
+          ctx.fillStyle = i % 2 ? "#e99178" : "#f1bd86";
+          ctx.beginPath();
+          ctx.ellipse(x + 8, y, 8, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+          block(x + 1, y - 2, 14, 2, "#ffe0a6");
+          block(x + 3, y + 11, 10, 2, "#8c5860");
+        }
+      }
+
+      function drawRunner() {
+        const duck = runner.ducking && runner.y === groundY;
+        const h = duck ? 23 : 38;
+        const y = runner.y - h;
+        const x = runner.x;
+        const leg = Math.floor(runner.step / 6) % 2;
+        const fur = "#e7c7a2";
+        const shade = "#ab8c7c";
+        block(x + 7, y + 8, 21, h - 9, fur);
+        block(x + 22, y + 2, 15, 17, fur);
+        block(x + 31, y + 9, 10, 5, fur);
+        block(x + 25, y - 3, 5, 8, fur);
+        block(x + 33, y - 1, 5, 7, fur);
+        block(x + 7, y + 14, 5, 13, shade);
+        block(x + 13, y + 17, 7, 5, "#d39a82");
+        block(x + 32, y + 8, 3, 3, "#252337");
+        block(x + 5, y + 5, 6, 4, "#f2dbb9");
+        if (duck) {
+          block(x + 6, y + h - 3, 14, 4, fur);
+        } else if (runner.y === groundY) {
+          block(x + 10, y + h - 5, 6, 7, fur);
+          block(x + 23, y + h - 5, 6, 7, fur);
+          if (!leg) {
+            block(x + 8, y + h + 1, 12, 3, fur);
+            block(x + 22, y + h - 1, 12, 3, fur);
+          } else {
+            block(x + 7, y + h - 1, 12, 3, fur);
+            block(x + 24, y + h + 1, 12, 3, fur);
+          }
+        } else {
+          block(x + 10, y + h - 3, 9, 3, fur);
+          block(x + 23, y + h - 6, 9, 3, fur);
+        }
+      }
+
+      function drawVendingMachine(obstacle) {
+        const { x, y } = obstacle;
+        block(x + 2, y + 3, 32, 45, "#342f4b");
+        block(x, y, 32, 45, "#71918b");
+        block(x + 4, y + 5, 24, 17, "#2c3548");
+        block(x + 6, y + 7, 20, 13, "#c98f80");
+        for (let i = 0; i < 3; i++) {
+          block(x + 7 + i * 6, y + 9, 4, 5, ["#f2d4a2", "#99b8a5", "#e7a785"][i]);
+        }
+        block(x + 5, y + 25, 15, 3, "#d3b88f");
+        block(x + 23, y + 26, 4, 4, "#f2d4a2");
+        block(x + 8, y + 33, 17, 3, "#43515a");
+      }
+
+      function drawBoxes(obstacle) {
+        const { x, y } = obstacle;
+        block(x + 3, y + 12, 26, 23, "#a86f57");
+        block(x, y + 2, 24, 25, "#c28b68");
+        block(x + 7, y + 8, 3, 14, "#e2b388");
+        block(x + 1, y + 13, 22, 3, "#e2b388");
+        block(x + 22, y + 18, 19, 17, "#9e6654");
+        block(x + 28, y + 20, 3, 11, "#d4a17b");
+      }
+
+      function drawLanternString(obstacle) {
+        const { x, y } = obstacle;
+        ctx.strokeStyle = "#9d6c68";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 3);
+        ctx.quadraticCurveTo(x + 27, y + 12, x + 54, y + 3);
+        ctx.stroke();
+        for (let i = 0; i < 3; i++) {
+          const lx = x + 8 + i * 18;
+          block(lx + 5, y + 3, 2, 5, "#9d6c68");
+          ctx.fillStyle = i % 2 ? "#e99178" : "#f1bd86";
+          ctx.beginPath();
+          ctx.ellipse(lx + 6, y + 12, 6, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawOverlay(title, line) {
+        ctx.fillStyle = "#111522b8";
+        ctx.fillRect(0, 0, width, height);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#f4d6b3";
+        ctx.font = "bold 28px ui-monospace, monospace";
+        ctx.fillText(title, width / 2, 123);
+        ctx.fillStyle = "#e1dce3";
+        ctx.font = "15px ui-monospace, monospace";
+        ctx.fillText(line, width / 2, 154);
+        ctx.textAlign = "left";
+      }
+
+      function render() {
+        drawBackground();
+        obstacles.forEach((obstacle) => {
+          if (obstacle.type === "machine") drawVendingMachine(obstacle);
+          else if (obstacle.type === "boxes") drawBoxes(obstacle);
+          else drawLanternString(obstacle);
+        });
+        drawRunner();
+        if (state === "ready") drawOverlay("TOKYO NIGHT RUN", "Press SPACE or tap to start");
+        if (state === "over") drawOverlay("RUN OVER", "Press SPACE or tap to try again");
+      }
+
+      function reset() {
+        score = 0;
+        speed = 5;
+        frame = 0;
+        spawnIn = 66;
+        worldOffset = 0;
+        obstacles = [];
+        runner.y = groundY;
+        runner.vy = 0;
+        runner.ducking = false;
+        runner.step = 0;
+        state = "running";
+        announcement.textContent = "Run started. Jump over the Tokyo street obstacles.";
+      }
+
+      function jump() {
+        if (state !== "running") {
+          reset();
+          return;
+        }
+        if (runner.y === groundY) {
+          runner.vy = -12.5;
+          runner.ducking = false;
+        }
+      }
+
+      function spawnObstacle() {
+        const roll = Math.random();
+        const type = roll < 0.18 ? "lanterns" : roll < 0.59 ? "machine" : "boxes";
+        const dimensions = {
+          machine: { w: 32, h: 45, y: groundY - 45 },
+          boxes: { w: 41, h: 35, y: groundY - 35 },
+          lanterns: { w: 54, h: 16, y: groundY - 42 }
+        }[type];
+        obstacles.push({
+          type,
+          x: width + 20,
+          ...dimensions
+        });
+        spawnIn = 66 + Math.random() * Math.max(30, 80 - speed * 3);
+      }
+
+      function endRun() {
+        state = "over";
+        best = Math.max(best, Math.floor(score));
+        localStorage.setItem(bestKey, String(best));
+        announcement.textContent = `Run over. Score ${Math.floor(score)}. Best score ${best}. Press Space or tap to try again.`;
+      }
+
+      function update(delta) {
+        if (state !== "running") return;
+        const step = Math.min(delta / 16.67, 2);
+        frame += step;
+        score += step * speed * 0.08;
+        speed = Math.min(12, 5 + score / 450);
+        worldOffset += speed * step;
+        runner.step += speed * step;
+        runner.vy += 0.62 * step;
+        runner.y = Math.min(groundY, runner.y + runner.vy * step);
+        if (runner.y === groundY) runner.vy = 0;
+        clouds.forEach((cloud) => {
+          cloud.x -= speed * 0.08 * step;
+          if (cloud.x < -70) cloud.x = width + 30;
+        });
+
+        spawnIn -= step;
+        if (spawnIn <= 0) spawnObstacle();
+        obstacles.forEach((obstacle) => { obstacle.x -= speed * step; });
+        obstacles = obstacles.filter((obstacle) => obstacle.x + obstacle.w > -4);
+
+        const duck = runner.ducking && runner.y === groundY;
+        const runnerH = duck ? 23 : 38;
+        const runnerTop = runner.y - runnerH;
+        for (const obstacle of obstacles) {
+          const left = runner.x + 8;
+          const right = runner.x + 35;
+          const top = runnerTop + 4;
+          const bottom = runner.y - 1;
+          if (right > obstacle.x + 3 && left < obstacle.x + obstacle.w - 3 &&
+              bottom > obstacle.y + 3 && top < obstacle.y + obstacle.h) {
+            endRun();
+            break;
+          }
+        }
+        scoreLabel.textContent = `SCORE ${String(Math.floor(score)).padStart(5, "0")} · BEST ${String(best).padStart(5, "0")}`;
+      }
+
+      function loop(time) {
+        const delta = lastTime ? time - lastTime : 16.67;
+        lastTime = time;
+        update(delta);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      function setDuck(isDucking) {
+        runner.ducking = isDucking;
+      }
+
+      window.addEventListener("keydown", (event) => {
+        if (["Space", "ArrowUp", "ArrowDown"].includes(event.code)) event.preventDefault();
+        if (event.code === "Space" || event.code === "ArrowUp") {
+          if (!event.repeat) jump();
+        } else if (event.code === "ArrowDown") {
+          setDuck(true);
+        }
+      });
+      window.addEventListener("keyup", (event) => {
+        if (event.code === "ArrowDown") setDuck(false);
+      });
+      window.addEventListener("blur", () => setDuck(false));
+      canvas.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        jump();
+      });
+
+      scoreLabel.textContent = `SCORE 00000 · BEST ${String(best).padStart(5, "0")}`;
+      render();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
