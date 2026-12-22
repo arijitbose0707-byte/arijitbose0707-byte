@@ -1,9 +1,5 @@
 ### Hi there 👋 I'm Arijit Bose
 
-<p align="center">
-  <img src="./221780.gif" alt="Sticker" width="300">
-</p>
-
 > B.Tech CSE (AI & ML) student at [KIIT](https://kiit.ac.in), Bhubaneswar
 
 <img src="https://komarev.com/ghpvc/?username=arijitbose0707-byte" alt="Profile views" />
@@ -18,9 +14,17 @@ I'm an engineering student interested in artificial intelligence and machine lea
 
 ### GitHub Stats 📊
 
-[![Arijit's GitHub Stats](https://github-readme-stats.vercel.app/api?username=arijitbose0707-byte&show_icons=true)](https://github.com/arijitbose0707-byte)
-
-[![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=arijitbose0707-byte&layout=compact)](https://github.com/arijitbose0707-byte)
+<table>
+  <tr>
+    <td valign="top">
+      <a href="https://github.com/arijitbose0707-byte"><img src="https://github-readme-stats.vercel.app/api?username=arijitbose0707-byte&show_icons=true" alt="Arijit's GitHub Stats"></a><br>
+      <a href="https://github.com/arijitbose0707-byte"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arijitbose0707-byte&layout=compact" alt="Top Languages"></a>
+    </td>
+    <td valign="top" align="center">
+      <img src="./221780.gif" alt="Sticker" width="300">
+    </td>
+  </tr>
+</table>
 
 ### 🤝🏻 Connect with Me
 
