@@ -12,7 +12,7 @@ I'm an engineering student interested in artificial intelligence and machine lea
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=sqlite&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge)
 
 ### ✦ GitHub, at a glance
 
@@ -30,5 +30,5 @@ I'm an engineering student interested in artificial intelligence and machine lea
 ### 🤝🏻 Connect with Me
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Arijit%20Bose-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/aarijittt-bose/)
-[![Email](https://img.shields.io/badge/Email-Contact%20me-blue?style=flat&logo=blue&logoColor=white)](mailto:arijitbose0707@gmail.com)
+[![Email](https://img.shields.io/badge/Email-Contact%20me-blue?style=flat&logo=google&logoColor=white)](mailto:arijitbose0707@gmail.com)
 [![Instagram](https://img.shields.io/badge/Instagram-Follow%20me-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/aarijittt/)
