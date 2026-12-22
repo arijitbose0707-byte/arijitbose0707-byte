@@ -23,6 +23,10 @@ I'm an engineering student interested in artificial intelligence and machine lea
   </tr>
 </table>
 
+<div align="center">
+  <img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="400" alt="Pacman animation">
+</div>
+
 ### 🤝🏻 Connect with Me
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Arijit%20Bose-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/aarijittt-bose/)
