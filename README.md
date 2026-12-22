@@ -20,9 +20,6 @@ I'm an engineering student interested in artificial intelligence and machine lea
       <a href="https://github.com/arijitbose0707-byte"><img src="https://github-readme-stats.vercel.app/api?username=arijitbose0707-byte&show_icons=true" alt="Arijit's GitHub Stats"></a><br>
       <a href="https://github.com/arijitbose0707-byte"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arijitbose0707-byte&layout=compact" alt="Top Languages"></a>
     </td>
-    <td valign="top" align="center">
-      <img src="./221780.gif" alt="Sticker" width="300">
-    </td>
   </tr>
 </table>
 
