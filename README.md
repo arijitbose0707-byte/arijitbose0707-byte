@@ -14,24 +14,14 @@ I'm an engineering student interested in artificial intelligence and machine lea
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge)
 
-### GitHub Stats 📊
+### ✦ GitHub, at a glance
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=arijitbose0707-byte&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true" alt="Arijit's GitHub Stats" height="180">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arijitbose0707-byte&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" height="180">
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=arijitbose0707-byte&theme=tokyonight&hide_border=true" alt="GitHub Streak Stats">
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=arijitbose0707-byte&theme=tokyo-night&hide_border=true&area=true" alt="GitHub Activity Graph">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/arijitbose0707-byte/arijitbose0707-byte/output/github-contribution-grid-snake.svg" alt="Animated contribution snake">
-</p>
+<table align="center">
+  <tr>
+    <td><img src="https://github-readme-stats.vercel.app/api?username=arijitbose0707-byte&show_icons=true&include_all_commits=true&theme=gruvbox&hide_border=true&hide_title=true" alt="GitHub stats" height="165"></td>
+    <td><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arijitbose0707-byte&layout=compact&langs_count=4&theme=gruvbox&hide_border=true&hide_title=true" alt="Top languages" height="165"></td>
+  </tr>
+</table>
 
 ### 🤝🏻 Connect with Me
 
