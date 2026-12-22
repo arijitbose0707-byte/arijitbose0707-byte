@@ -1,4 +1,9 @@
 ### Hi there 👋 I'm Arijit Bose
+
+<p align="center">
+  <img src="./221780.gif" alt="Sticker" width="300">
+</p>
+
 > B.Tech CSE (AI & ML) student at [KIIT](https://kiit.ac.in), Bhubaneswar
 
 <img src="https://komarev.com/ghpvc/?username=arijitbose0707-byte" alt="Profile views" />
