@@ -28,3 +28,15 @@ I'm an engineering student interested in artificial intelligence and machine lea
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Arijit%20Bose-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/aarijittt-bose/)
 [![Email](https://img.shields.io/badge/Email-Contact%20me-blue?style=flat&logo=gmail)](mailto:arijitbose0707@gmail.com)
 [![Instagram](https://img.shields.io/badge/Instagram-Follow%20me-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/aarijittt/)
+
+### 🦖 Dino Runner: Three Worlds
+
+A little Chrome-Dino-inspired scene showcase, with the run set against three changing backdrops:
+
+<table>
+  <tr>
+    <td align="center"><strong>🌃 Tokyo Night</strong><br><img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=480&h=220&q=80" alt="Tokyo streets glowing at night" width="240"><br>🦖 ━━━━━ 🌵 ━━━━━</td>
+    <td align="center"><strong>🌌 Aurora Borealis</strong><br><img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=480&h=220&q=80" alt="Northern lights over a dark landscape" width="240"><br>🦖 ━━━━━ 🌵 ━━━━━</td>
+    <td align="center"><strong>🏚️ Deserted City</strong><br><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=480&h=220&q=80" alt="Quiet city skyline at dusk" width="240"><br>🦖 ━━━━━ 🌵 ━━━━━</td>
+  </tr>
+</table>
