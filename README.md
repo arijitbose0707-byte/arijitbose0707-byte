@@ -6,10 +6,11 @@
 
 <img src="https://komarev.com/ghpvc/?username=arijitbose0707-byte" alt="Profile views" />
 
-I'm an engineering student interested in artificial intelligence and machine learning. I work with Java, Python and SQL, and I'm building my skills by learning and creating projects. I'm open to collaborating and learning from others.
+I'm an engineering student interested in artificial intelligence and machine learning. I work with C, Java, Python and SQL, and I'm building my skills by learning and creating projects. I'm open to collaborating and learning from others.
 
 ### Programming Languages 🌐
 
+![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge)
