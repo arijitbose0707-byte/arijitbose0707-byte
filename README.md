@@ -20,7 +20,11 @@ I'm an engineering student interested in artificial intelligence and machine lea
 <table align="center">
   <tr>
     <td><img src="https://github-readme-stats.vercel.app/api?username=arijitbose0707-byte&show_icons=true&include_all_commits=true&theme=gruvbox&hide_border=true&hide_title=true" alt="GitHub stats" height="165"></td>
-    <td><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arijitbose0707-byte&layout=compact&langs_count=4&theme=gruvbox&hide_border=true&hide_title=true" alt="Top languages" height="165"></td>
+    <td align="center">
+      <strong>Languages in public projects</strong><br>
+      <a href="https://github.com/arijitbose0707-byte/YouTube-timestamp-studio"><img src="https://img.shields.io/github/languages/top/arijitbose0707-byte/YouTube-timestamp-studio?style=for-the-badge" alt="YouTube Timestamp Studio primary language"></a><br>
+      <a href="https://github.com/arijitbose0707-byte/scientific-calculator"><img src="https://img.shields.io/github/languages/top/arijitbose0707-byte/scientific-calculator?style=for-the-badge" alt="Scientific Calculator primary language"></a>
+    </td>
   </tr>
 </table>
 
